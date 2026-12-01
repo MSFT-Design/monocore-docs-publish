@@ -2,7 +2,7 @@
 
 Static documentation site for the Monocore design system.
 
-Single-file SPA with eight pages:
+Single-file SPA. Pages include:
 
 - Architecture
 - Cold Start Pipeline
@@ -12,6 +12,11 @@ Single-file SPA with eight pages:
 - Nested Elements
 - Spec Completeness
 - Source Libraries
+- Flex mapping — radius, spacing and core colors (`index.html#flex-mapping`)
+
+The Flex mapping page is a proposed migration reference, not an approved token
+replacement. It retains exact-match gaps, Mobile/Web spacing differences,
+Light/Dark alpha differences and L1/L2 color overrides.
 
 ## Local viewing
 
