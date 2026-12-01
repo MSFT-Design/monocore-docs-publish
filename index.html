@@ -2336,6 +2336,7 @@
         <a href="#scaling-rules" data-link="scaling-rules">Scaling Rules</a>
         <a href="#teams-migration" data-link="teams-migration">Teams Migration</a>
         <a href="#token-audit" data-link="token-audit">Windows mapping</a>
+        <a href="#flex-mapping" data-link="flex-mapping">Flex mapping</a>
       </div>
       <div class="nav-section">
         <div class="nav-section-label">Accessibility</div>
@@ -8379,6 +8380,305 @@ Icon only = True
 
 </div>
 
+</div>
+
+<div class="page" id="page-flex-mapping" data-page="flex-mapping">
+  <div class="docs-shell">
+    <header class="docs-header">
+      <div class="eyebrow">Semantic Surface System</div>
+      <h1>Monocore to Flex mapping</h1>
+      <p class="masthead-summary">Radius, spacing and core color correspondences from Monocore Variables to Fluent Flex Foundations. Numeric matches preserve values; color recommendations preserve intent, not necessarily appearance.</p>
+      <div class="meta-row">
+        <span class="meta-chip">Reference snapshot: November 30, 2026</span>
+        <span class="meta-chip">Proposed migration map</span>
+        <span class="meta-chip">Not an approved token replacement</span>
+      </div>
+    </header>
+    <div class="docs-layout">
+      <main class="docs-main">
+        <section class="spec-section" id="flex-scope">
+          <h2>Sources and scope</h2>
+          <p>Read-only mapping of the supplied <a href="https://www.figma.com/design/FuEZCHmjZMYpCpPpdkNmJj/Monocore-Variables?node-id=234-6060">Monocore Variables</a> and <a href="https://www.figma.com/design/ERsKOmhXY7MYtgWFjKvMvQ/Fluent-Flex-Foundations?node-id=3860-597&amp;view=variables&amp;var-set-id=59-3&amp;m=dev">Fluent Flex Foundations</a> libraries. Values, alias chains, Light/Dark modes and selected Modal L2 overrides were inspected through the Figma Plugin API.</p>
+          <p>The numeric map covers 53 variables: 21 Global sizes, 22 spacing semantics, seven radius semantics and three platform sheet radii. The color map covers the core semantic roles inspected, not every library color. Raw Global/category palettes, deprecated/component-specific colors, native iOS/M3/material layers, Flex Warm Theme and product-brand overrides are not individually mapped or fully verified.</p>
+          <div class="callout callout-warn"><strong>Recommendations are not aliases.</strong> Recommended means equivalent intent. Provisional means usage or contrast needs review. Gap means no direct equivalent. Exact numeric correspondence does not establish semantic equivalence. Nothing here changes SDK values, Figma variables or the existing component specifications.</div>
+        </section>
+
+        <section class="spec-section" id="flex-radius">
+          <h2>Radius</h2>
+          <p>Flex radius tokens belong to <strong>Generic / Styling</strong>, mode <strong>Default</strong>.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Monocore corner radius</th><th scope="col">Value</th><th scope="col">Flex semantic</th></tr></thead>
+              <tbody>
+                <tr><td><code>None</code></td><td>0</td><td>Gap: no zero-radius token found</td></tr>
+                <tr><td><code>minimal</code></td><td>4</td><td><code>BorderRadius/Base/100</code></td></tr>
+                <tr><td><code>default</code></td><td>8</td><td><code>BorderRadius/Base/200</code></td></tr>
+                <tr><td><code>strong</code></td><td>12</td><td><code>BorderRadius/Base/300</code></td></tr>
+                <tr><td><code>prominent</code></td><td>16</td><td><code>BorderRadius/Base/400</code></td></tr>
+                <tr><td><code>dominant</code></td><td>24</td><td><code>BorderRadius/Base/600</code></td></tr>
+                <tr><td><code>rounded</code></td><td>9999</td><td><code>BorderRadius/Circular</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>rounded</code> to <code>Circular</code> preserves full-rounding intent. 9999 is a sentinel, not a literal geometric radius. Retain <code>None</code> for zero radius; do not substitute a spacing token.</p>
+        </section>
+
+        <section class="spec-section" id="flex-spacing">
+          <h2>Spacing</h2>
+          <p>All Monocore semantic suffixes below have the prefix <code>Size/</code>. Flex Component suffixes use <code>Spacing/Component/Base/</code>. Flex Layout suffixes use <code>Spacing/Layout/Base/</code>, evaluated in <strong>Mobile</strong> mode. A dash means no exact semantic match in that family and mode.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Monocore semantic suffix</th><th scope="col">Value</th><th scope="col">Flex Component suffix</th><th scope="col">Flex Layout suffix: Mobile</th></tr></thead>
+              <tbody>
+                <tr><td><code>none</code>, <code>Nudge/none</code></td><td>0</td><td><code>0</code> (Figma only; see note)</td><td>&mdash;</td></tr>
+                <tr><td><code>Nudge/small</code></td><td>2</td><td><code>50</code></td><td>&mdash;</td></tr>
+                <tr><td><code>xsmall</code></td><td>4</td><td><code>100</code></td><td><code>100</code></td></tr>
+                <tr><td><code>Nudge/medium</code>, <code>Combined/2ng + 4rg</code></td><td>6</td><td><code>150</code></td><td>&mdash;</td></tr>
+                <tr><td><code>small</code></td><td>8</td><td><code>200</code></td><td><code>200</code></td></tr>
+                <tr><td><code>Nudge/large</code>, <code>Combined/2ng + 8rg</code></td><td>10</td><td><code>250</code></td><td>&mdash;</td></tr>
+                <tr><td><code>medium</code></td><td>12</td><td><code>300</code></td><td><code>300</code></td></tr>
+                <tr><td><code>Combined/2ng + 12rg</code></td><td>14</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td><code>large</code></td><td>16</td><td><code>400</code></td><td><code>400</code></td></tr>
+                <tr><td><code>Combined/2ng + 16rg</code></td><td>18</td><td>&mdash;</td><td><code>450</code></td></tr>
+                <tr><td><code>xlarge</code></td><td>20</td><td><code>500</code></td><td><code>500</code></td></tr>
+                <tr><td><code>Combined/2ng + 20rg</code></td><td>22</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td><code>xxlarge</code></td><td>24</td><td><code>600</code></td><td><code>600</code></td></tr>
+                <tr><td><code>Combined/2ng + 24rg</code></td><td>26</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td><code>xxxlarge</code></td><td>32</td><td><code>800</code></td><td><code>800</code></td></tr>
+                <tr><td><code>Combined/6ng + 24rg</code></td><td>30</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td><code>Combined/2ng + 32rg</code></td><td>34</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td><code>Combined/6ng + 32rg</code></td><td>38</td><td>&mdash;</td><td>&mdash;</td></tr>
+                <tr><td><code>Combined/10ng + 32rg</code></td><td>42</td><td>&mdash;</td><td>&mdash;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>Spacing/Component/Base/0</code> exists in Figma, but its description says &ldquo;not in code at this time.&rdquo;</p>
+          <div class="callout callout-warn"><strong>Choose the family by usage.</strong> Inside components, use Component spacing. Between components or sections, use Layout spacing in Mobile mode. Monocore spacing is direction-agnostic and does not encode that distinction. <code>Spacing/Layout/Base/400</code> is 16 on Mobile but 32 on Web; Component spacing has the same values in both modes.</div>
+          <p>For nudges, use exact Component tokens while retaining nudge intent. For combined values without matches, retain the Monocore token and flag the gap; do not round or invent a Flex token.</p>
+        </section>
+
+        <section class="spec-section" id="flex-global-sizes">
+          <h2>Global numeric variables</h2>
+          <p>Every Monocore <strong>Global</strong> <code>Size/*</code> variable is accounted for below. These are primitive correspondences, not semantic recommendations.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Monocore Global variable</th><th scope="col">Value</th><th scope="col">Existing Flex primitive</th></tr></thead>
+              <tbody>
+                <tr><td><code>Size/None</code></td><td>0</td><td><code>Spacing/0</code></td></tr>
+                <tr><td><code>Size/2dp</code></td><td>2</td><td><code>Spacing/2</code></td></tr>
+                <tr><td><code>Size/4dp</code></td><td>4</td><td><code>Spacing/4</code></td></tr>
+                <tr><td><code>Size/6dp</code></td><td>6</td><td><code>Spacing/6</code></td></tr>
+                <tr><td><code>Size/8dp</code></td><td>8</td><td><code>Spacing/8</code></td></tr>
+                <tr><td><code>Size/10dp</code></td><td>10</td><td><code>Spacing/10</code></td></tr>
+                <tr><td><code>Size/12dp</code></td><td>12</td><td><code>Spacing/12</code></td></tr>
+                <tr><td><code>Size/14dp</code></td><td>14</td><td>No exact match</td></tr>
+                <tr><td><code>Size/16dp</code></td><td>16</td><td><code>Spacing/16</code></td></tr>
+                <tr><td><code>Size/18dp</code></td><td>18</td><td><code>Spacing/18</code></td></tr>
+                <tr><td><code>Size/20dp</code></td><td>20</td><td><code>Spacing/20</code></td></tr>
+                <tr><td><code>Size/22dp</code></td><td>22</td><td>No exact match</td></tr>
+                <tr><td><code>Size/24dp</code></td><td>24</td><td><code>Spacing/24</code></td></tr>
+                <tr><td><code>Size/26dp</code></td><td>26</td><td>No exact match</td></tr>
+                <tr><td><code>Size/28dp</code></td><td>28</td><td><code>Spacing/28</code></td></tr>
+                <tr><td><code>Size/30dp</code></td><td>30</td><td>No exact match</td></tr>
+                <tr><td><code>Size/32dp</code></td><td>32</td><td><code>Spacing/32</code></td></tr>
+                <tr><td><code>Size/34dp</code></td><td>34</td><td>No exact match</td></tr>
+                <tr><td><code>Size/36dp</code></td><td>36</td><td><code>Spacing/36</code></td></tr>
+                <tr><td><code>Size/38dp</code></td><td>38</td><td>No exact match</td></tr>
+                <tr><td><code>Size/42dp</code></td><td>42</td><td>No exact match</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For spacing usage, 28 also maps exactly to Component <code>700</code> or Layout <code>700</code> in Mobile. 36 has a Flex primitive, but no exact Component or Mobile Layout semantic.</p>
+        </section>
+
+        <section class="spec-section" id="flex-sheet-radii">
+          <h2>Platform-specific sheet radii</h2>
+          <p>These additional Monocore variables are identical in Light and Dark. Keep them platform-specific; choosing a nearby Flex radius would change geometry.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Monocore variable</th><th scope="col">Value</th><th scope="col">Flex radius semantic</th></tr></thead>
+              <tbody>
+                <tr><td><code>iOS 26 Kit/Sheet/iPhone/Top Radius</code></td><td>34</td><td>No exact match</td></tr>
+                <tr><td><code>iOS 26 Kit/Sheet/iPhone/Bottom Radius</code></td><td>58</td><td>No exact match</td></tr>
+                <tr><td><code>iOS 26 Kit/Sheet/iPad/Radius</code></td><td>38</td><td>No exact match</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Glass, blur, shadow and typography numbers are outside this radius/spacing map.</p>
+        </section>
+
+        <section class="spec-section" id="flex-foreground">
+          <h2>Text and icons</h2>
+          <p>All Flex color paths in the following tables begin with <code>Color/</code>. Flex combines text and icon roles under <code>Foreground</code>. Shared destinations do not mean Monocore's text and icon roles can be collapsed.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Monocore</th><th scope="col">Flex target, after Color/</th><th scope="col">Classification</th></tr></thead>
+              <tbody>
+                <tr><td><code>Text/Primary</code>, <code>Icon/Primary</code></td><td><code>Foreground/Neutral/Primary</code></td><td>Recommended</td></tr>
+                <tr><td><code>Text/Secondary</code>, <code>Icon/Secondary</code></td><td><code>Foreground/Neutral/Secondary</code></td><td>Recommended</td></tr>
+                <tr><td><code>Text/Hint</code>, <code>Icon/Hint</code></td><td><code>Foreground/Neutral/Tertiary</code></td><td>Recommended for placeholders</td></tr>
+                <tr><td><code>Text/Disabled</code>, <code>Icon/Disabled</code></td><td><code>Foreground/Neutral/Disabled</code></td><td>Recommended</td></tr>
+                <tr><td><code>Text/Dominant</code>, <code>Icon/Dominant</code></td><td><code>Foreground/Neutral/Primary</code></td><td>Closest role; loses the separate dominant tier</td></tr>
+                <tr><td><code>Text/Alt Secondary</code>, <code>Icon/Alt Secondary</code></td><td><code>Foreground/Neutral/Secondary</code></td><td>Provisional; no separate alternate tier</td></tr>
+                <tr><td><code>Text/On Global</code>, <code>Icon/On Global</code></td><td><code>Fixed/White</code></td><td>Exact in Light and Dark</td></tr>
+                <tr><td><code>Text/On Accent</code>, <code>Icon/On Accent</code></td><td><code>Foreground/Brand/OnLoud</code></td><td>Recommended when the fill represents product brand</td></tr>
+                <tr><td><code>Text/Dominant Invert</code>, <code>Icon/Dominant Invert</code></td><td><code>Foreground/Neutral/OnLoud</code></td><td>Recommended on high-emphasis neutral fills; not exact</td></tr>
+                <tr><td><code>Text/Interactive</code>, <code>Icon/Interactive</code></td><td><code>Foreground/Brand/Primary</code></td><td>Recommended; requires product-brand configuration</td></tr>
+                <tr><td><code>Text/Link</code></td><td><code>Foreground/Brand/Primary</code></td><td>Recommended; retain link behavior</td></tr>
+                <tr><td><code>Text/Carret</code></td><td><code>Foreground/Brand/Primary</code></td><td>Recommended; retain caret-specific role</td></tr>
+                <tr><td><code>Text/Assistive</code></td><td><code>Foreground/Brand/Primary</code></td><td>Provisional; confirm intended branded emphasis</td></tr>
+                <tr><td><code>Text/Mention</code></td><td><code>Foreground/Brand/Primary</code></td><td>Recommended; retain separate mention role</td></tr>
+                <tr><td><code>Text/Highlighted Foreground</code></td><td><code>Foreground/Neutral/Primary</code></td><td>Recommended</td></tr>
+                <tr><td><code>Text/Highlighted Background</code></td><td><code>Background/Brand/Soft</code></td><td>Recommended for branded selection highlighting</td></tr>
+                <tr><td><code>Text/Danger</code>, <code>Icon/Danger</code></td><td><code>Foreground/Danger/Primary</code></td><td>Recommended</td></tr>
+                <tr><td><code>Text/Success</code>, <code>Icon/Success</code></td><td><code>Foreground/Success/Primary</code></td><td>Recommended</td></tr>
+                <tr><td><code>Text/Warning</code>, <code>Icon/Warning</code></td><td><code>Foreground/Warning/Primary</code></td><td>Recommended</td></tr>
+                <tr><td><code>Icon/Saved</code></td><td>No dedicated Saved semantic</td><td>Gap</td></tr>
+                <tr><td><code>Icon/Mention</code></td><td>No dedicated Mention-icon semantic</td><td>Gap; its orange differs from <code>Text/Mention</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-info"><strong>Brand versus Accent.</strong> Monocore describes <code>Brand/Accent Primary</code> as &ldquo;Main Brand,&rdquo; so Flex Brand is the proposed default. Use <code>Foreground/Accent/*</code> only when the color genuinely represents a configurable accent rather than product identity.</div>
+        </section>
+
+        <section class="spec-section" id="flex-surfaces">
+          <h2>Surfaces and fills</h2>
+          <p>Flex separates structural depth (<code>Surface</code>) from component emphasis (<code>Background</code>). Monocore's <code>Surface/*</code> family contains both.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Monocore</th><th scope="col">Flex target, after Color/</th><th scope="col">Classification</th></tr></thead>
+              <tbody>
+                <tr><td><code>Surface/Canvas</code></td><td><code>Surface/Neutral/Near</code></td><td>Recommended root-plane role</td></tr>
+                <tr><td><code>Surface/Dominant</code></td><td><code>Surface/Neutral/Near</code></td><td>Provisional for top chrome; native material may take precedence</td></tr>
+                <tr><td><code>Surface/Primary</code></td><td>No dedicated extreme-value contained-card role</td><td>Gap; do not equate it with Canvas</td></tr>
+                <tr><td><code>Surface/DominantInvert</code></td><td><code>Background/Neutral/Heavy</code></td><td>Recommended for dominant neutral fills</td></tr>
+                <tr><td><code>Surface/Subtle</code></td><td><code>Background/Neutral/Transparent</code></td><td>Equivalent transparent intent; preserve no-background behavior</td></tr>
+                <tr><td><code>Surface/SubtleHover</code></td><td><code>Background/Neutral/Transparent-Hover</code></td><td>Recommended; opacity changes</td></tr>
+                <tr><td><code>Surface/SubtleSelected</code></td><td>No dedicated selected variable in this family</td><td>Gap; <code>Transparent-Pressed</code> is not a persistent selected state</td></tr>
+                <tr><td><code>Surface/Dissabled</code>, <code>Surface/RaisedDissabled</code></td><td><code>Background/Neutral/Subtle-Disabled</code> or <code>Background/Neutral/Heavy-Disabled</code></td><td>Choose according to the enabled component's emphasis</td></tr>
+                <tr><td><code>Surface/RaisedTertiary</code>, <code>Surface/RaisedSecondary</code>, <code>Surface/RaisedPrimary</code>, <code>Surface/RaisedDominant</code></td><td>No one-to-one raised ladder</td><td>Gap; distinguish component emphasis from structural elevation</td></tr>
+                <tr><td><code>Surface/Interactive</code></td><td><code>Background/Neutral/Soft</code></td><td>Provisional for a supporting interactive fill</td></tr>
+                <tr><td><code>Surface/Floating</code></td><td><code>Surface/Neutral/Nearer</code></td><td>Recommended floating-container role</td></tr>
+                <tr><td><code>Surface/Overlay</code></td><td><code>Surface/Neutral/Nearer</code></td><td>Recommended sheet/dialog surface, not the scrim</td></tr>
+                <tr><td><code>Surface/Sunken</code></td><td><code>Surface/Neutral/Far</code></td><td>Recommended inset-well role</td></tr>
+                <tr><td><code>Surface/Accent</code></td><td><code>Background/Brand/Heavy</code></td><td>Recommended for primary branded fills</td></tr>
+                <tr><td><code>Surface/Success</code></td><td><code>Background/Success/Soft</code></td><td>Recommended</td></tr>
+                <tr><td><code>Surface/Warning</code></td><td><code>Background/Warning/Soft</code></td><td>Recommended</td></tr>
+                <tr><td><code>Surface/Danger</code></td><td><code>Background/Danger/Soft</code></td><td>Recommended</td></tr>
+                <tr><td><code>Surface/Subtle Danger</code></td><td><code>Background/Danger/Subtle</code></td><td>Recommended</td></tr>
+                <tr><td><code>Surface/DropCall</code></td><td><code>Background/Danger/Loud</code></td><td>Equivalent destructive-action intent; loses the fixed call-action color</td></tr>
+                <tr><td><code>Surface/ActiveSpeaker</code></td><td>No active-speaker semantic</td><td>Gap</td></tr>
+                <tr><td><code>Surface/Scrim</code></td><td><code>Overlay/Neutral/Translucent</code></td><td>Recommended; Light opacity differs</td></tr>
+                <tr><td><code>Surface/ContainerAlpha</code></td><td><code>Background/Neutral/Translucent</code></td><td>Recommended component-translucency role; values differ</td></tr>
+                <tr><td><code>Surface/Glass</code>, <code>Surface/Glass Single</code></td><td>No exact glass equivalent</td><td>Gap; evaluate <code>Material/Background/*</code> as a material migration, not a color alias</td></tr>
+                <tr><td><code>Surface/BtntAlphaPrimary</code>, <code>Surface/BtntAlphaSecondary</code></td><td>No dedicated on-media button-fill pair</td><td>Gap</td></tr>
+                <tr><td><code>Surface/Quaternary</code></td><td>No dedicated bottom-tab surface</td><td>Gap; select structural surface/native material by implementation</td></tr>
+                <tr><td><code>Surface/QuaternaryFloat</code></td><td>No dedicated floating-tab material contract</td><td>Gap; transparency alone does not reproduce it</td></tr>
+                <tr><td><code>Surface/InsetGroup/Canvas/Base</code></td><td><code>Surface/Neutral/Near</code></td><td>Recommended page role</td></tr>
+                <tr><td><code>Surface/InsetGroup/Canvas/Container</code></td><td><code>Surface/Neutral/Nearer</code></td><td>Proposed contained-surface role; verify pair contrast</td></tr>
+                <tr><td><code>Surface/InsetGroup/Modal/Base</code></td><td><code>Surface/Neutral/Nearer</code></td><td>Proposed modal-page role</td></tr>
+                <tr><td><code>Surface/InsetGroup/Modal/Container</code></td><td>No additional depth above <code>Nearer</code></td><td>Gap; retain container separation explicitly</td></tr>
+                <tr><td><code>Surface/Border</code></td><td><code>Stroke/Neutral/Subtle</code></td><td>Provisional if used as a border; maps to Stroke, not Surface</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For the raised ladder, use <code>Color/Background/Neutral/Raised</code> for local opaque component separation and <code>Color/Surface/Neutral/Nearer</code> for structural elevation. They are not interchangeable.</p>
+        </section>
+
+        <section class="spec-section" id="flex-strokes">
+          <h2>Strokes</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Monocore</th><th scope="col">Flex target, after Color/</th><th scope="col">Classification</th></tr></thead>
+              <tbody>
+                <tr><td><code>Stroke/Divider</code></td><td><code>Stroke/Neutral/Subtle</code></td><td>Recommended</td></tr>
+                <tr><td><code>Stroke/Container</code></td><td><code>Stroke/Neutral/Subtle</code></td><td>Provisional; Flex has no distinct container tier here</td></tr>
+                <tr><td><code>Stroke/ContainerRaised</code></td><td><code>Stroke/Neutral/Soft</code></td><td>Provisional stronger-outline role</td></tr>
+                <tr><td><code>Stroke/Accessible</code></td><td><code>Stroke/Neutral/Loud</code></td><td>Provisional for input boundaries; verify contrast</td></tr>
+                <tr><td>Focus use of <code>Stroke/Accessible</code></td><td><code>Stroke/Focus/Inner</code> and <code>Stroke/Focus/Outer</code></td><td>Use Flex's paired focus contract, not one color</td></tr>
+                <tr><td><code>Stroke/Floating</code></td><td><code>Stroke/Neutral/Subtle</code></td><td>Provisional; no floating-specific stroke</td></tr>
+                <tr><td><code>Stroke/onMedia</code></td><td>No dedicated on-media outer-stroke semantic</td><td>Gap; preserve alpha and outer placement</td></tr>
+                <tr><td><code>Stroke/Danger</code></td><td><code>Stroke/Danger/Loud</code></td><td>Recommended danger-outline intent</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="spec-section" id="flex-brand">
+          <h2>Brand palette and specialized colors</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Monocore</th><th scope="col">Flex target, after Color/</th><th scope="col">Classification</th></tr></thead>
+              <tbody>
+                <tr><td><code>Brand/Accent Dominant</code></td><td><code>Expression/Brand/Heavy</code></td><td>Proposed strongest expressive step</td></tr>
+                <tr><td><code>Brand/Accent Primary</code></td><td><code>Expression/Brand/Loud</code></td><td>Proposed bold expressive step; actual controls use Foreground/Background Brand roles</td></tr>
+                <tr><td><code>Brand/Accent Secondary</code></td><td><code>Expression/Brand/Soft</code></td><td>Proposed gentle expressive step</td></tr>
+                <tr><td><code>Brand/Accent Tertiary</code></td><td><code>Expression/Brand/Subtle</code></td><td>Proposed faint expressive step</td></tr>
+                <tr><td><code>Brand/Accent Global</code></td><td>No equivalent global-brand contract</td><td>Gap; varies by theme and L1/L2</td></tr>
+                <tr><td><code>Product Brand/C4 10</code> through <code>C4 160</code></td><td>No direct C4-scale semantic mapping</td><td>Gap; configure brand roles from a reviewed product palette</td></tr>
+                <tr><td><code>Presence/Online</code>, <code>Presence/Away</code>, <code>Presence/DND</code>, <code>Presence/OOF</code>, <code>Presence/Invisible</code></td><td>No dedicated presence semantics</td><td>Gap; do not automatically replace presence with Success/Warning/Danger</td></tr>
+                <tr><td><code>AI colors/Liveness Cyan</code>, <code>AI colors/Liveness Purple</code>, <code>AI colors/Liveness Pink</code></td><td>No dedicated AI-liveness semantics</td><td>Gap; expressive hues are not equivalent AI contracts</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Flex's default Brand and Accent values currently resolve to neutrals. They will not reproduce Teams purple without configuring a product theme. Expression colors are not status colors.</p>
+        </section>
+
+        <section class="spec-section" id="flex-color-values">
+          <h2>Why these are not exact aliases</h2>
+          <p>Verified examples from the default Light/Dark modes. Values separated by a slash are Light / Dark. Monocore foreground examples below are opaque; Flex alpha is part of the color contract and must not be discarded.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Role</th><th scope="col">Monocore</th><th scope="col">Flex</th></tr></thead>
+              <tbody>
+                <tr><td>Primary foreground</td><td><code>#242424</code> / <code>#E0E0E0</code>, opaque</td><td>Black 85.9% / white 87.1%</td></tr>
+                <tr><td>Danger foreground</td><td><code>#C01515</code> / <code>#F08A8C</code></td><td><code>#AD294D</code> / <code>#FF95A7</code></td></tr>
+                <tr><td>Success foreground</td><td><code>#0F7A0B</code> / <code>#0EB244</code></td><td><code>#006C45</code> / <code>#58C893</code></td></tr>
+                <tr><td>Warning foreground</td><td><code>#835C00</code> / <code>#FFB900</code></td><td><code>#AE3E0C</code> / <code>#FF9A76</code></td></tr>
+                <tr><td>Root surface</td><td>White / black</td><td><code>#FCFCFC</code> / <code>#181818</code></td></tr>
+                <tr><td>Scrim</td><td>Black 40% / 60%</td><td>Black 15% / 60%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Equality after compositing on one backdrop does not establish RGBA equality or equivalent behavior on another surface. Verify contrast against the actual destination surface before adopting a recommendation.</p>
+        </section>
+
+        <section class="spec-section" id="flex-elevation">
+          <h2>L1/L2 must remain explicit</h2>
+          <p>Modal L2 is an inherited collection with overrides, not an empty collection. Verified examples:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Monocore</th><th scope="col">L1 Light to L2 Light</th><th scope="col">L1 Dark to L2 Dark</th></tr></thead>
+              <tbody>
+                <tr><td><code>Surface/Interactive</code></td><td><code>#EBEBEB</code> &rarr; <code>#E0E0E0</code></td><td><code>#292929</code> &rarr; <code>#333333</code></td></tr>
+                <tr><td><code>Stroke/ContainerRaised</code></td><td><code>#BDBDBD</code> &rarr; <code>#ADADAD</code></td><td><code>#616161</code> &rarr; <code>#6B6B6B</code></td></tr>
+                <tr><td><code>Text/Interactive</code></td><td><code>#5B5FC7</code> &rarr; <code>#5A40DB</code></td><td><code>#7F85F5</code> &rarr; <code>#8A80FF</code></td></tr>
+                <tr><td><code>Text/Link</code></td><td><code>#5B5FC7</code> &rarr; <code>#5A40DB</code></td><td><code>#7F85F5</code> &rarr; <code>#AAB1FA</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-warn"><strong>Preserve context.</strong> Text and icon roles must not be collapsed merely because their L1 values match. Flex Generic / Color provides Light/Dark modes; the mapping must explicitly account for Monocore elevation, product theme and alpha rather than implying a universal alias.</div>
+        </section>
+      </main>
+      <aside class="docs-sidebar">
+        <nav class="docs-toc" aria-label="On this page">
+          <div class="toc-label">On this page</div>
+          <a href="#flex-scope">Sources and scope</a>
+          <a href="#flex-radius">Radius</a>
+          <a href="#flex-spacing">Spacing</a>
+          <a href="#flex-global-sizes">Global sizes</a>
+          <a href="#flex-sheet-radii">Sheet radii</a>
+          <a href="#flex-foreground">Text and icons</a>
+          <a href="#flex-surfaces">Surfaces and fills</a>
+          <a href="#flex-strokes">Strokes</a>
+          <a href="#flex-brand">Brand and specialized colors</a>
+          <a href="#flex-color-values">Color value differences</a>
+          <a href="#flex-elevation">Elevation</a>
+        </nav>
+      </aside>
+    </div>
+    <footer class="docs-footer">Flex mapping &middot; November 2026 &middot; Recommendations require maintainer/design review.</footer>
+  </div>
 </div>
 
 <div class="page" id="page-corner-radius" data-page="corner-radius">
@@ -51438,7 +51738,7 @@ function switchTier(btn, tier) {
   const backdrop = document.querySelector('.site-nav-backdrop');
 
   const VIEWS = { layout: 'view-layout', spec: null, guidance: 'view-guidance', architecture: 'view-architecture' };
-  const NO_TABS = new Set(['overview', 'roadmap', 'architecture', 'teams-ia']);
+  const NO_TABS = new Set(['overview', 'roadmap', 'architecture', 'teams-ia', 'flex-mapping']);
 
   // Default view: Layout when the topic has a Layout page, otherwise Spec.
   function defaultView(topic) {
